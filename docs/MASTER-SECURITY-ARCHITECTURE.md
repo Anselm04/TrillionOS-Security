@@ -1,0 +1,40 @@
+# TrillionOS-Security — master security architecture
+Owner-requested baseline, 2026-11-30. Status: design requirements, not implemented or certified. This public document deliberately excludes proprietary implementation, operational threat models, credentials, recovery locations and sensitive configurations. Private engineering detail belongs in an access-controlled workspace. Preserve official upstream seL4, existing engineering priorities, licences and owner approval for expenditure/deployment.
+
+## Architecture and acceptance requirements
+| ID | Requirement | Acceptance evidence |
+|---|---|---|
+| SEC-01 | Governance, asset inventory, trust boundaries, threat modeling, risk ownership, least privilege, separation of duties, tenant isolation and no universal administrator | Reviewed threat model and requirements-to-test traceability |
+| SEC-02 | seL4 foundation: pinned upstream, exact hardware/configuration and proof scope, boot and firmware trust, DMA/IOMMU, isolated drivers, side-channel assessment, minimal trusted computing base | Reproducible build, applicable proof evidence, hardware qualification |
+| SEC-03 | Independently engineered Kry10-inspired wraparound: component lifecycle, supervision, IPC, resource management, protected networking/storage/crypto, Linux workload isolation, attestation, secure updates and recovery | Isolation, fault injection, resource and update tests |
+| SEC-04 | Independent deterministic Guardian: capability authorization, scoped short-lived credentials, replay resistance, anti-destruction, approval for irreversible operations, enforcement at resource boundaries, independent emergency control | Unauthorized operations rejected across all supported interfaces; bounded essential service continuity |
+| SEC-05 | Identity and human security: phishing-resistant MFA, workload identities, session revocation, insider controls, social engineering resistance, recovery governance | Authentication, revocation, privilege and recovery tests |
+| SEC-06 | Network, application, API, endpoint, mobile, cloud and container security: segmentation, encrypted authenticated traffic, egress controls, DNS/registrar protection, DDoS/resource limits, sandboxing, secure input handling, data loss prevention | Authorized attack simulations and coverage evidence; platform-specific limitations recorded |
+| SEC-07 | AI security: prompt injection, untrusted tool outputs, memory/data/model poisoning, agent impersonation, authenticated messaging, restricted tools, cost quotas, independent release gates; AI cannot modify its own authority | Compromised-agent and policy bypass simulations |
+| SEC-08 | Huntress-inspired active defense: EDR, ITDR, SIEM, security posture, awareness, behavioral analysis, specialist investigation agents, bounded containment, escalation and sensor health | Detection/containment metrics and false-positive/negative assessment |
+| SEC-09 | Continuous defensive intelligence and learning: MITRE ATT&CK/D3FEND/ATLAS, CISA KEV, NVD, OWASP, vendor advisories; authorized isolated simulations, verified incident regression tests, controlled defensive deception and intelligence sharing | Traceable threat coverage and regression evidence |
+| SEC-10 | Supply chain: dependency pinning, SBOM, licence qualification, provenance, hardened CI, isolated signing keys, signed updates, staged rollout, safe rollback, crypto agility and post-quantum readiness | Untrusted artifacts rejected; reproducibility and licence evidence |
+| SEC-11 | Independent digital forensics: protected append-only evidence, integrity manifests, trusted timestamps, chain of custody, retention, legal holds, authorized exports, privacy minimization | Evidence tampering and custody verification tests |
+| SEC-12 | Lawful threat attribution: evaluate concealment, compromised intermediaries, false flags and competing hypotheses using authorized incident evidence; corroborate conclusions, report uncertainty; preserve leads for competent authorities, no unauthorized surveillance, private-person pursuit, hacking back or public accusations | Independent forensic/legal review; evidence packages with facts separated from inference |
+| SEC-13 | Incident response: anticipate, prevent, detect, contain, preserve, investigate, repair, verify, recover, adapt; graduated operating modes; root cause and persistence assessment; revoke compromised trust; independently retest original and related weaknesses before restoration | Recovery authorization evidence; unknown root cause keeps affected environment untrusted; separately qualified restricted continuity if needed |
+| SEC-14 | Business continuity: separate production, security, finance, evidence, verification and recovery trust domains; common-mode failure, provider loss, resource exhaustion, physical disaster, ownership/succession; fault tolerance where justified | Combined-failure exercises, continuity and governance review |
+| SEC-15 | Independent immutable backups and last-resort owner-controlled encrypted offline physical archives, separate locations and keys, rotating generations, verified restoration, no remote access | Clean rebuild and offline recovery drills; privacy and retention review |
+| SEC-16 | TestLab independent qualification: authorized red/blue exercises, mutation and fault injection, isolation, anti-wipe, hostile agents, cross-tenant, supply-chain, evidence, sensor failure, combined failures and recovery | Evidence bound to exact version/configuration; independent reviewer; thresholds agreed before tests |
+| SEC-17 | Future enterprise/government readiness: air-gapped deployment, data sovereignty, secure interoperability, lawful evidence reporting, procurement and external assessment | Separate authorization, independent qualification and applicable compliance evidence |
+
+## Ownership and integration
+TrillionOS-Security: kernel, wraparound, independent enforcement. Secure: active defense, forensics, threat intelligence. Identity: existing internal auth scope. Observability: telemetry. Universal Connect: authorized adapters. Audit: evidence governance. Manager: authorized continuity and recovery coordination. AppForge: controlled remediation engineering. TestLab: independent qualification. Education: awareness. Ecosystem Core: shared governance. Physical offline archives remain owner-controlled. No duplicate products or compulsory commercial dependencies.
+
+## Implementation sequence
+1. Reconcile source, upstream pin, proof scope, existing tests and all related repositories; document gaps, do not repeat completed work.
+2. Privately detail threat models, component interfaces, invariants and measurable acceptance thresholds.
+3. Qualify kernel, hardware and isolation framework; build trusted system software and independent enforcement.
+4. Engineer secure update, evidence and recovery domains; verify foundational controls before higher-level automation.
+5. Integrate active defense, forensic analysis, lawful attribution and controlled remediation.
+6. Integrate existing products, independently qualify with TestLab, benchmark and obtain external review.
+7. Production activation requires explicit approval and evidence; government commercialization remains separately gated.
+
+Candidate reference projects: seL4/l4v, Microkit, LionsOS, sDDF, TUF, Cosign, SPIRE, Keylime, OPA, Wazuh, osquery, Velociraptor, Sigma, Falco, Trivy, Suricata, Restic, BorgBackup, QEMU and TLA+. Review licences, compatibility and security before adoption. Kry10 and Huntress are architectural references, not proprietary code sources. Rust/C for appropriate low-level components; Node.js and Flutter for higher-level orchestration and interfaces.
+
+## Release and reporting rules
+No security superiority, universal attack coverage, attribution certainty or formal verification beyond evidence. Track detection/containment latency, false positives/negatives, coverage, performance, cost, RTO/RPO and actual restoration outcomes. Maintain private detailed specs and test artifacts. No unauthorized expenditure, deployments or public disclosure. This is the master requirements baseline, not a production implementation.
