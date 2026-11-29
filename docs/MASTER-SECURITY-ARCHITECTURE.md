@@ -38,3 +38,26 @@ Candidate reference projects: seL4/l4v, Microkit, LionsOS, sDDF, TUF, Cosign, SP
 
 ## Release and reporting rules
 No security superiority, universal attack coverage, attribution certainty or formal verification beyond evidence. Track detection/containment latency, false positives/negatives, coverage, performance, cost, RTO/RPO and actual restoration outcomes. Maintain private detailed specs and test artifacts. No unauthorized expenditure, deployments or public disclosure. This is the master requirements baseline, not a production implementation.
+
+## Owner-approved final refinements and baseline freeze
+Approved 2026-11-30. These are mandatory refinements of existing SEC-01–SEC-17, not new products or a change in engineering order. Preserve all original requirements.
+
+| Refinement | Existing requirements | Required acceptance evidence |
+|---|---|---|
+| Formal Guardian assurance | SEC-02/04/16 | Specify authorization invariants and verify critical state transitions where feasible; document proof assumptions and test gaps. |
+| Hardware-backed key protection | SEC-02/04/10 | Qualify appropriate TPM/HSM/security keys, key lifecycle and failure recovery; demonstrate protected key use and revocation. |
+| Threshold authorization | SEC-04/14 | Independent approvers and cryptographic threshold authorization where appropriate; demonstrate that one compromised credential cannot approve catastrophic actions. |
+| Independent clean-room recovery | SEC-13/14/15 | Reconstruct critical services without trusting existing production identities, infrastructure or artifacts. |
+| Security diversity and dependency independence | SEC-08/10/14 | Assess common-mode failures and demonstrate essential deterministic enforcement during external provider/model outages. |
+| Continuous control assurance | SEC-08/09/16 | Independently monitor control health, configuration drift and coverage; detect silent failures and restrict affected operations. |
+| Adaptive containment | SEC-04/08/13 | Demonstrate scoped, reversible containment and bounded continuity; prevent alert-driven arbitrary global shutdowns. |
+| Performance and economic resilience | SEC-06/07/14/16 | Measure overhead, throughput, latency, quotas and cost under normal and hostile workloads. |
+| Forensic counter-deception | SEC-11/12 | Challenge competing hypotheses, false flags and manipulated evidence; require independent corroboration and lawful review, never private-person pursuit or unsupported accusations. |
+| Long-term cryptographic migration | SEC-10/15 | Inventory cryptographic dependencies and qualify algorithm/key migration, including approved post-quantum standards where applicable. |
+| Protected emergency communications | SEC-13/14 | Qualify independently authenticated emergency communications during normal control-plane compromise or outage. |
+| Continuous threat-to-control coverage | SEC-09/16 | Maintain versioned mapping of threat scenarios, controls, test evidence and uncovered risks; review after verified incidents. |
+| Contaminated-backup recovery | SEC-13/15 | Verify historical generations, provenance and clean restoration; reject corrupted or untrusted recovery artifacts. Offline archives remain the final owner-controlled recovery boundary. |
+| Multi-generational governance | SEC-01/14/15 | Document protected succession, recovery authority, ownership continuity and periodic authorized recovery exercises. |
+| Controlled security immune system | SEC-07/09/10/13/16 | Convert verified findings into defensive rules and regression tests through independent approval and release qualification; no unrestricted autonomous modification of security boundaries. |
+
+Baseline frozen for planned implementation. Future changes require explicit controlled review and evidence of necessity; emerging threats remain an ongoing defensive maintenance responsibility. Reconcile existing implementation before coding, preserve approved priorities, avoid duplicate functionality, do not modify the verified kernel unnecessarily, and do not publish private operational details. No production activation, expenditure or hardware procurement authorized by this document. Completion requires working implementation and independent evidence, not documentation alone.
