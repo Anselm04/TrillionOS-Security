@@ -37,3 +37,10 @@ Nothing in this repository changes or overrides any third-party licence.
 **Trillion OS Security Software** is developed by TrillionAi Tech Limited.
 
 **seL4** is an independent open-source microkernel project and is not owned by TrillionAi Tech Limited.
+
+
+## Independent assurance
+
+Evaluate applicable cryptographic standards, dependency provenance and memory safety using independent evidence and scoped verification. This reduces reliance on untested security claims. No assertion of platform-wide formal verification or immunity to compromise is made.
+
+Qualification is tracked through the [TestLab independent testing requirements](https://github.com/Anselm04/TrillionAI-TestLab/blob/main/docs/TECHNOLOGY_INTELLIGENCE_QUALIFICATION.md). Existing implementation and test evidence must be reconciled before claiming completion.
