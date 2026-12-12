@@ -1,6 +1,10 @@
-# Trillion OS Security Software
+# TrillionOS-Security
 
-**Trillion OS Security Software** is an independent security-focused operating platform developed by **TrillionAi Tech Limited** on top of the official upstream **seL4 microkernel**.
+**TrillionOS-Security** is an independent security-focused operating platform developed by **TrillionAI Tech Limited** on top of the official upstream **seL4 microkernel**.
+
+## Canonical project naming
+
+`TrillionOS-Security` is the sole authoritative security project name across the TrillionAI Tech ecosystem. Use `trillionos-security` or `TRILLIONOS_SECURITY` where machine identifiers require those formats. Legacy compatibility identifiers must not be represented as separate products. Preserve historical commits, signed evidence and existing security controls; changes to executable contracts require independent verification.
 
 ## Foundation
 
@@ -16,7 +20,7 @@ Active development.
 
 The repository currently establishes and verifies the pinned upstream seL4 foundation used by this project.
 
-No claim is made that the complete Trillion OS Security Software platform is formally verified, independently certified, or production-ready unless and until supporting evidence exists for the exact configuration and scope concerned.
+No claim is made that the complete TrillionOS-Security platform is formally verified, independently certified, or production-ready unless and until supporting evidence exists for the exact configuration and scope concerned.
 
 ## Security
 
@@ -34,9 +38,9 @@ Nothing in this repository changes or overrides any third-party licence.
 
 ## Attribution
 
-**Trillion OS Security Software** is developed by TrillionAi Tech Limited.
+**TrillionOS-Security** is developed by TrillionAI Tech Limited.
 
-**seL4** is an independent open-source microkernel project and is not owned by TrillionAi Tech Limited.
+**seL4** is an independent open-source microkernel project and is not owned by TrillionAI Tech Limited.
 
 
 ## Independent assurance
