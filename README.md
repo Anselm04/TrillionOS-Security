@@ -44,3 +44,7 @@ Nothing in this repository changes or overrides any third-party licence.
 Evaluate applicable cryptographic standards, dependency provenance and memory safety using independent evidence and scoped verification. This reduces reliance on untested security claims. No assertion of platform-wide formal verification or immunity to compromise is made.
 
 Qualification is tracked through the [TestLab independent testing requirements](https://github.com/Anselm04/TrillionAI-TestLab/blob/main/docs/TECHNOLOGY_INTELLIGENCE_QUALIFICATION.md). Existing implementation and test evidence must be reconciled before claiming completion.
+
+## Deferred benchmark references
+
+See [deferred benchmark reconciliation](docs/DEFERRED_BENCHMARK_RECONCILIATION.md) for the Future-reminders- crosswalk against existing requirements and the evidence boundary. This is not authorization to activate engineering.

@@ -23,7 +23,7 @@ Owner-requested baseline, 2026-11-30. Status: design requirements, not implement
 | SEC-17 | Future enterprise/government readiness: air-gapped deployment, data sovereignty, secure interoperability, lawful evidence reporting, procurement and external assessment | Separate authorization, independent qualification and applicable compliance evidence |
 
 ## Ownership and integration
-TrillionOS-Security: kernel, wraparound, independent enforcement. Secure: active defense, forensics, threat intelligence. Identity: existing internal auth scope. Observability: telemetry. Universal Connect: authorized adapters. Audit: evidence governance. Manager: authorized continuity and recovery coordination. AppForge: controlled remediation engineering. TestLab: independent qualification. Education: awareness. Ecosystem Core: shared governance. Physical offline archives remain owner-controlled. No duplicate products or compulsory commercial dependencies.
+TrillionOS-Security: kernel, wraparound, independent enforcement, active defense, forensics and threat intelligence. Identity: existing internal auth scope. Observability: telemetry. Universal Connect: authorized adapters. Audit: evidence governance. Manager: authorized continuity and recovery coordination. AppForge: controlled remediation engineering. TestLab: independent qualification. Education: awareness. Ecosystem Core: shared governance. Physical offline archives remain owner-controlled. No duplicate products or compulsory commercial dependencies.
 
 ## Implementation sequence
 1. Reconcile source, upstream pin, proof scope, existing tests and all related repositories; document gaps, do not repeat completed work.
@@ -61,3 +61,7 @@ Approved 2026-11-30. These are mandatory refinements of existing SEC-01–SEC-17
 | Controlled security immune system | SEC-07/09/10/13/16 | Convert verified findings into defensive rules and regression tests through independent approval and release qualification; no unrestricted autonomous modification of security boundaries. |
 
 Baseline frozen for planned implementation. Future changes require explicit controlled review and evidence of necessity; emerging threats remain an ongoing defensive maintenance responsibility. Reconcile existing implementation before coding, preserve approved priorities, avoid duplicate functionality, do not modify the verified kernel unnecessarily, and do not publish private operational details. No production activation, expenditure or hardware procurement authorized by this document. Completion requires working implementation and independent evidence, not documentation alone.
+
+## Deferred reference crosswalk
+
+[Benchmark reconciliation](DEFERRED_BENCHMARK_RECONCILIATION.md) maps external references to this existing frozen baseline. It does not change the approved requirements or engineering order.
