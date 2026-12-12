@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   sel4-x86_64-root-task:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -38,6 +38,13 @@ jobs:
           "$RUNNER_TEMP/sel4-venv/bin/pip" install --disable-pip-version-check --upgrade pip setuptools wheel
           "$RUNNER_TEMP/sel4-venv/bin/pip" install --disable-pip-version-check sel4-deps
           echo "$RUNNER_TEMP/sel4-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Record build toolchain
+        run: |
+          gcc --version
+          ld --version
+          cmake --version
+          ninja --version
 
       - name: Build pinned seL4 with Trillion security tasks
         run: ./microkernel/sel4/build.sh
