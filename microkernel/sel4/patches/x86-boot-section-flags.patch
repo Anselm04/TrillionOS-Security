@@ -1,0 +1,116 @@
+From 539719d85e9d4dd7bb5c07493a726f8acb482fc7 Mon Sep 17 00:00:00 2001
+From: r4v3n6101 <raven6107@gmail.com>
+Date: Sun, 25 Oct 2026 09:46:41 +0300
+Subject: [PATCH] x86: fix kernel linking with LLD
+
+Explicitly specify the ELF flags for the x86 boot sections:
+- mark code as allocatable and executable;
+- mark writable data as allocatable and writable;
+- mark Multiboot headers as allocatable;
+- use `PROGBITS` for code and initialized data, and `NOBITS` for
+  `.phys.bss`.
+
+Use `ABSOLUTE(..)` in the section-end address calculations so LLD can
+evaluate the expressions.
+In the tested configuration, adding `ABSOLUTE(..)` produces a
+byte-identical kernel.elf with GNU ld.
+
+Signed-off-by: r4v3n6101 <raven6107@gmail.com>
+---
+ src/arch/x86/64/head.S   | 12 ++++++------
+ src/arch/x86/multiboot.S |  2 +-
+ src/plat/pc99/linker.lds |  4 ++--
+ 3 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/src/arch/x86/64/head.S b/src/arch/x86/64/head.S
+index 7853351c6..f489757fb 100644
+--- a/src/arch/x86/64/head.S
++++ b/src/arch/x86/64/head.S
+@@ -28,7 +28,7 @@
+ #define IA32_APIC_BASE_MSR 0x01B
+ #define APIC_ID_OFFSET 0x020
+
+-.section .phys.text
++.section .phys.text, "ax", @progbits
+
+ .code32
+
+@@ -306,7 +306,7 @@ BEGIN_FUNC(_start64)
+ END_FUNC(_start64)
+
+
+-.section .phys.data
++.section .phys.data, "aw", @progbits
+ .align 16
+ _gdt64:
+     .quad 0x0000000000000000
+@@ -328,12 +328,12 @@ _gdt64_ptr:
+     .word (3 * 8) - 1
+     .long _gdt64
+
+-.section .phys.bss
++.section .phys.bss, "aw", @nobits
+ .align 4096
+ _boot_pd:
+     .fill 16384
+
+-.section .boot.text
++.section .boot.text, "ax", @progbits
+
+ BEGIN_FUNC(_entry_64)
+     /* Update our stack pointer. */
+@@ -353,7 +353,7 @@ BEGIN_FUNC(_entry_64)
+     jmp boot_sys
+ END_FUNC(_entry_64)
+
+-.section .phys.text
++.section .phys.text, "ax", @progbits
+
+ #ifdef ENABLE_SMP_SUPPORT
+
+@@ -415,7 +415,7 @@ _boot_gdt:
+ .global boot_cpu_end
+ boot_cpu_end:
+
+-.section .boot.text
++.section .boot.text, "ax", @progbits
+
+ BEGIN_FUNC(_entry_ap64)
+     /* Get the index of this cpu. */
+diff --git a/src/arch/x86/multiboot.S b/src/arch/x86/multiboot.S
+index b204b563d..714a91aea 100644
+--- a/src/arch/x86/multiboot.S
++++ b/src/arch/x86/multiboot.S
+@@ -41,7 +41,7 @@
+ #define CONFIG_MULTIBOOT_GRAPHICS_MODE_DEPTH 0
+ #endif
+
+-.section .mbh
++.section .mbh, "a", @progbits
+ #ifdef CONFIG_MULTIBOOT1_HEADER
+     /* MultiBoot header */
+     .align  4
+diff --git a/src/plat/pc99/linker.lds b/src/plat/pc99/linker.lds
+index 3fcb28600..2514f413e 100644
+--- a/src/plat/pc99/linker.lds
++++ b/src/plat/pc99/linker.lds
+@@ -58,7 +58,7 @@ SECTIONS
+     } :phys
+
+     . = ALIGN(4K) + KERNEL_OFFSET;
+-    . = . + ((ADDR(.phys) + SIZEOF(.phys)) & (4K - 1));
++    . = . + (ABSOLUTE(ADDR(.phys) + SIZEOF(.phys)) & (4K - 1));
+     .boot . : AT(ADDR(.boot) - KERNEL_OFFSET)
+     {
+         *(.boot.text)
+@@ -84,7 +84,7 @@ SECTIONS
+     ki_boot_end = .;
+     ki_skim_start = .;
+
+-    . = . + ((ADDR(.boot) + SIZEOF(.boot)) & (8K - 1));
++    . = . + (ABSOLUTE(ADDR(.boot) + SIZEOF(.boot)) & (8K - 1));
+
+
+
+
+End of upstream patch.
