@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Verify agent admission policy with offline tests
-        run: node --test runtime/agent-policy.test.mjs
+        run: node --test runtime/*.test.mjs
 
       - name: Fetch and verify official upstream seL4
         shell: bash

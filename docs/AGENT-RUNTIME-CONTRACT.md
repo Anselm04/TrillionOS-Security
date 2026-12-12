@@ -15,3 +15,7 @@ The evaluator denies by default and returns an immutable admission decision. **C
 
 ## Next mandatory work
 Enforced isolated runtime; network egress allowlisting; short-lived credential brokerage; supervisor quotas; revocation cancellation; attested artifact provenance; cross-tenant adversarial testing and reproducible seL4-backed test builds. Private security-sensitive implementation remains private; no deployment claims.
+
+## Supervisor lifecycle reference
+
+See [execution guardian reference](EXECUTION_GUARDIAN.md). It complements this existing policy with process-local bounded reservation, one-shot dispatch and fresh authorization review; actual isolation and durable enforcement remain separate work.
