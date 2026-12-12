@@ -48,6 +48,12 @@ test "$actual_tools" = "$SEL4_TOOLS_COMMIT"
 test "$actual_runtime" = "$SEL4_RUNTIME_COMMIT"
 test "$actual_musl" = "$MUSLLIBC_COMMIT"
 
+# Backport seL4's x86 ELF section metadata fix after verifying the source pins.
+boot_section_patch="$SEL4_ROOT/patches/x86-boot-section-flags.patch"
+git -C kernel apply --check "$boot_section_patch"
+git -C kernel apply "$boot_section_patch"
+printf 'TRILLION_SEL4_X86_BOOT_SECTION_BACKPORT_OK\n'
+
 cp "$SEL4_ROOT/project/CMakeLists.txt" "$WORKSPACE/CMakeLists.txt"
 cp "$SEL4_ROOT/project/settings.cmake" "$WORKSPACE/settings.cmake"
 rm -rf "$WORKSPACE/trillion"
