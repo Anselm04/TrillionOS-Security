@@ -61,3 +61,30 @@ LOCKED acceptance refinements SSA-49–78; not new standalone subsystems or veri
 - DARPA formal methods: https://www.darpa.mil/research/research-spotlights/formal-methods ; PROVERS: https://www.darpa.mil/research/programs/pipelined-reasoning-of-verifiers-enabling-robust-systems ; CyPhER Forge: https://www.darpa.mil/events/2026/cypher-forge ; AIxCC results (2025): https://www.darpa.mil/news/2025/aixcc-results
 - ENISA threat landscape 2026 (2025 observation period): https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026
 - NIST agent standards initiative: https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure ; OWASP agentic guidance: https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/ ; Canadian guidance: https://www.cyber.gc.ca/en/guidance/careful-adoption-agentic-ai
+
+## Whole-stack assurance and proactive cyber resilience — owner-directed 2026-12-14
+
+LOCKED acceptance refinements SSA-79–102; reconcile with existing SEC/FV/LANG/TI/SSA and product requirements before implementation. These are not verified missing capabilities, not a second architecture and not authorization for production deployment, malware creation, offensive operations or spending. Preserve the existing engineering order, exact revision evidence and TestLab tester-only contract. Apply according to supported hardware, intended use, legal scope and risk; no guarantee of detecting or preventing all attacks. Public-safe requirements only.
+
+- SSA-79 (refines SSA-01–11,65–68): End-to-end trust-boundary inventory from physical environment, silicon/microcode, firmware/boot, DMA/IOMMU, kernel/hypervisor, drivers, runtimes, network, storage, APIs, apps and agents; record unsupported platforms and shared dependencies.
+- SSA-80 (refines SSA-04,05,09): Firmware resilience per NIST SP 800-193: authenticated updates, independent integrity detection and trusted recovery; assess peripheral firmware, management controllers, secure/measured boot, attestation and hardware lifecycle.
+- SSA-81 (refines SSA-02,03,06,10): Assess side channels, speculative execution, shared caches, timing leakage, physical tampering and hardware errata; qualify mitigations for exact hardware and workload, explicitly document residual risk.
+- SSA-82 (refines SSA-06–08,11): Cyber resilience per NIST SP 800-160 v2 r1: anticipate, withstand, recover, adapt; predefined bounded defensive playbooks, local containment, safe degraded service and independently authorized recovery; no hack-back.
+- SSA-83 (refines SSA-05,08,10,67): Zero-day containment through least privilege, default-deny interfaces, segmentation, execution integrity, controlled egress, temporary scoped mitigation with expiry, validated patch and rollback; no guarantee of predicting every attack.
+- SSA-84 (refines SSA-07,08,11): Independent recovery trust, immutable/offline backups, clean restoration, power/network/clock/storage failure and shared-fate analysis; verify recovery objectives, data integrity and safety before resuming service.
+
+### Supplement ownership
+- TrillionOS-Security: SSA-79–84 — https://github.com/Anselm04/TrillionOS-Security/blob/main/docs/SOFTWARE_SAFETY_ASSURANCE_REQUIREMENTS.md
+- TrillionAI-TestLab: SSA-85–90 — https://github.com/Anselm04/TrillionAI-TestLab/blob/main/docs/SOFTWARE_SAFETY_ASSURANCE_REQUIREMENTS.md
+- TrillionAI-Audit: SSA-91–94 — https://github.com/Anselm04/TrillionAI-Audit/blob/main/docs/SOFTWARE_SAFETY_ASSURANCE_REQUIREMENTS.md
+- TrillionAI-Identity: SSA-95–96 — https://github.com/Anselm04/TrillionAI-Identity/blob/main/docs/SOFTWARE_SAFETY_ASSURANCE_REQUIREMENTS.md
+- TrillionAI-Observability: SSA-97–99 — https://github.com/Anselm04/TrillionAI-Observability/blob/main/docs/SOFTWARE_SAFETY_ASSURANCE_REQUIREMENTS.md
+- TrillionAI-Ecosystem-Core: SSA-100–102 — https://github.com/Anselm04/TrillionAI-Ecosystem-Core/blob/main/docs/SOFTWARE_SAFETY_ASSURANCE_REQUIREMENTS.md
+
+### References
+- Boyd Multerer interview, 2:11–2:43 and 7:11–7:23: https://www.youtube.com/watch?v=M6X-9o0VhLQ
+- NIST SP 800-160 Vol 2 Rev 1: https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final
+- NIST SP 800-193: https://csrc.nist.gov/pubs/sp/800/193/final
+- NIST 2026 secure hardware workshop report announcement: https://csrc.nist.gov/News/2026/next-generation-secure-hardware-into-standards
+- DARPA formal methods: https://www.darpa.mil/research/research-spotlights/formal-methods
+- Vanta commercial benchmark (feature applicability and current evidence require review): https://www.vanta.com/
